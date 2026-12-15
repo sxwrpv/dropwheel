@@ -15,6 +15,7 @@ jobs:
     name: Tests
     # Swift 6 toolchain with swift-testing.
     runs-on: macos-26
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - name: Lint plist and installer
@@ -24,4 +25,6 @@ jobs:
       - name: Install the tools the engines call
         run: brew install ffmpeg webp pandoc
       - name: Test
-        run: scripts/test.sh
+        # One test at a time: run in parallel, the hosted runner started every
+        # test and finished none.
+        run: scripts/test.sh --no-parallel
