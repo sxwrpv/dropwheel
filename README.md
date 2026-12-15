@@ -2,12 +2,30 @@
 
 A menu-bar app for macOS. Drag a file, tap a modifier key, and drop the file on a slice of the wheel that opens: convert it to another format, run a tool on it such as Compress, Trim or Edit Metadata, or move and share it.
 
+![The three wheels: convert formats, file tools and file actions](docs/wheels.png)
+
+## How it looks
+
+The wheel changes with the file you drag: an image gets image formats and photo tools, a video gets video ones.
+
+![The wheels for an image, a video and file actions, one after another](docs/wheels.gif)
+
+Tools that need choices open an editor. These are the app's own windows, saved by a debug build.
+
+| Edit Photo | Crop |
+| --- | --- |
+| ![Edit Photo: light, colour and detail sliders beside the picture](docs/edit-photo.png) | ![Crop editor](docs/crop.png) |
+
+| Trim | Edit Metadata |
+| --- | --- |
+| ![Trim: the clip, its waveform and start and end times](docs/trim.png) | ![Edit Metadata](docs/metadata.png) |
+
 ## Install
 
-On a Mac with macOS 13 or later, Apple silicon or Intel. The repository is private, so the Mac needs the GitHub CLI signed in to an account that can see it. Once per Mac: `brew install gh` (or the installer from cli.github.com), then `gh auth login`. Then:
+On a Mac with macOS 13 or later, Apple silicon or Intel, paste into Terminal:
 
 ```bash
-gh release download -R sxwrpv/dropwheel -p install.sh -O - | bash
+curl -fsSL https://github.com/sxwrpv/dropwheel/releases/latest/download/install.sh | bash
 ```
 
 The same command updates Dropwheel. The installer:
@@ -22,7 +40,7 @@ If the install fails, the copy you had is left in place.
 Options go after `bash -s --`:
 
 ```bash
-gh release download -R sxwrpv/dropwheel -p install.sh -O - | bash -s -- --with-libreoffice
+curl -fsSL https://github.com/sxwrpv/dropwheel/releases/latest/download/install.sh | bash -s -- --with-libreoffice
 ```
 
 | Option | Effect |
@@ -62,4 +80,4 @@ To publish a release, bump `CFBundleShortVersionString` in `Resources/Info.plist
 gh release create v0.5.0 dist/Dropwheel.zip dist/Dropwheel.zip.sha256 dist/install.sh --title "Dropwheel 0.5.0"
 ```
 
-The app is ad-hoc signed. Neither curl nor the GitHub CLI marks what it downloads as quarantined, so Gatekeeper doesn't stop the installed app. A zip downloaded in a browser would be stopped. macOS also treats each update as a new app, so if you let Dropwheel control Pages, it asks again after an update.
+The app is ad-hoc signed, so macOS treats each update as a new app: if you let Dropwheel control Pages, it asks again after an update.
