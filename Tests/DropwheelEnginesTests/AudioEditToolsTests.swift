@@ -478,9 +478,10 @@ final class AudioEditToolsTests {
     /// How many pixels, from a column rightwards, are close to the standard waveform colour.
     private func wavePixels(_ image: CGImage, fromColumn column: Int = 0) -> Int {
         let data = bytes(image)
-        return stride(from: 0, to: data.count, by: 4).filter { index in
-            index / 4 % image.width >= column
-                && data[index] > 200 && data[index + 1] > 90 && data[index + 1] < 180 && data[index + 2] < 110
+        return stride(from: 0, to: data.count, by: 4).filter { (index: Int) -> Bool in
+            guard index / 4 % image.width >= column else { return false }
+            let red = data[index], green = data[index + 1], blue = data[index + 2]
+            return red > 200 && green > 90 && green < 180 && blue < 110
         }.count
     }
 

@@ -2,6 +2,24 @@
 
 A menu-bar app for macOS. Drag a file, tap a modifier key, and drop the file on a slice of the wheel that opens: convert it to another format, run a tool on it such as Compress, Trim or Edit Metadata, or move and share it.
 
+![The three wheels: convert formats, file tools and file actions](docs/wheels.png)
+
+## How it looks
+
+The wheel changes with the file you drag: an image gets image formats and photo tools, a video gets video ones.
+
+![The wheels for an image, a video and file actions, one after another](docs/wheels.gif)
+
+Tools that need choices open an editor. These are the app's own windows, saved by a debug build.
+
+| Edit Photo | Crop |
+| --- | --- |
+| ![Edit Photo: light, colour and detail sliders beside the picture](docs/edit-photo.png) | ![Crop editor](docs/crop.png) |
+
+| Trim | Edit Metadata |
+| --- | --- |
+| ![Trim: the clip, its waveform and start and end times](docs/trim.png) | ![Edit Metadata](docs/metadata.png) |
+
 ## Install
 
 On a Mac with macOS 13 or later, Apple silicon or Intel, paste into Terminal:
