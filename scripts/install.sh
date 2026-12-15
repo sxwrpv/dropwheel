@@ -1,20 +1,15 @@
 #!/bin/bash
-# Installs or updates Dropwheel on this Mac. The repository is private, so
-# this needs the GitHub CLI signed in to an account that can see it:
+# Installs or updates Dropwheel on this Mac:
 #
-#   gh release download -R sxwrpv/dropwheel -p install.sh -O - | bash
-#
-# From a public repository, curl does it alone:
-#
-#   curl -fsSL https://github.com/OWNER/REPO/releases/latest/download/install.sh | bash
+#   curl -fsSL https://github.com/sxwrpv/dropwheel/releases/latest/download/install.sh | bash
 #
 # Options go after "bash -s --", as in "| bash -s -- --with-libreoffice":
 #   --with-libreoffice  also install LibreOffice, for slides, sheets and some documents
 #   --skip-tools        leave ffmpeg, webp and pandoc alone
 #   --no-launch         don't open Dropwheel afterwards
 #
-# DROPWHEEL_REPO installs from another GitHub repository. For a private one
-# the GitHub CLI must be signed in. DROPWHEEL_BASE_URL and
+# DROPWHEEL_REPO installs from another GitHub repository. If curl can't
+# reach its releases, a signed-in GitHub CLI is tried. DROPWHEEL_BASE_URL and
 # DROPWHEEL_INSTALL_DIR are for testing.
 #
 # Everything is in main, which runs last: piped into bash, the whole script
@@ -99,8 +94,8 @@ cleanup() {
   if [ -n "$WORK" ]; then rm -rf "$WORK" 2>/dev/null || true; fi
 }
 
-# Downloads a release file into $WORK. A private repository's files need the
-# GitHub CLI, signed in to an account that can see them.
+# Downloads a release file into $WORK: curl first, then the GitHub CLI if
+# it is installed.
 download() {
   local name="$1" repo="$2" base_url="$3"
   curl -fsSL --retry 3 -o "$WORK/$name" "$base_url/$name" 2>/dev/null && return 0
@@ -114,7 +109,7 @@ download_problem() {
   if [ -n "${DROPWHEEL_BASE_URL:-}" ]; then
     echo "couldn't download Dropwheel.zip from $base_url."
   elif ! command -v gh >/dev/null 2>&1; then
-    echo "couldn't download Dropwheel.zip from $repo. If the repository is private, install the GitHub CLI with brew install gh, sign in with gh auth login, then run this again."
+    echo "couldn't download Dropwheel.zip from $repo. Check the connection, then run this again."
   elif ! gh auth status </dev/null >/dev/null 2>&1; then
     echo "couldn't download Dropwheel.zip from $repo. Sign in to GitHub with gh auth login, then run this again."
   else

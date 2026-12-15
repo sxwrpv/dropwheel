@@ -1,0 +1,27 @@
+# Runs the unit and integration tests on every push to main and every pull
+# request. Actions are pinned to commits, not movable tags.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    # Swift 6 toolchain with swift-testing.
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Lint plist and installer
+        run: |
+          plutil -lint Resources/Info.plist
+          bash -n scripts/install.sh
+      - name: Install the tools the engines call
+        run: brew install ffmpeg webp pandoc
+      - name: Test
+        run: scripts/test.sh

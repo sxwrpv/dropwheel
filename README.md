@@ -4,10 +4,10 @@ A menu-bar app for macOS. Drag a file, tap a modifier key, and drop the file on 
 
 ## Install
 
-On a Mac with macOS 13 or later, Apple silicon or Intel. The repository is private, so the Mac needs the GitHub CLI signed in to an account that can see it. Once per Mac: `brew install gh` (or the installer from cli.github.com), then `gh auth login`. Then:
+On a Mac with macOS 13 or later, Apple silicon or Intel, paste into Terminal:
 
 ```bash
-gh release download -R sxwrpv/dropwheel -p install.sh -O - | bash
+curl -fsSL https://github.com/sxwrpv/dropwheel/releases/latest/download/install.sh | bash
 ```
 
 The same command updates Dropwheel. The installer:
@@ -22,7 +22,7 @@ If the install fails, the copy you had is left in place.
 Options go after `bash -s --`:
 
 ```bash
-gh release download -R sxwrpv/dropwheel -p install.sh -O - | bash -s -- --with-libreoffice
+curl -fsSL https://github.com/sxwrpv/dropwheel/releases/latest/download/install.sh | bash -s -- --with-libreoffice
 ```
 
 | Option | Effect |
@@ -62,4 +62,4 @@ To publish a release, bump `CFBundleShortVersionString` in `Resources/Info.plist
 gh release create v0.5.0 dist/Dropwheel.zip dist/Dropwheel.zip.sha256 dist/install.sh --title "Dropwheel 0.5.0"
 ```
 
-The app is ad-hoc signed. Neither curl nor the GitHub CLI marks what it downloads as quarantined, so Gatekeeper doesn't stop the installed app. A zip downloaded in a browser would be stopped. macOS also treats each update as a new app, so if you let Dropwheel control Pages, it asks again after an update.
+The app is ad-hoc signed, so macOS treats each update as a new app: if you let Dropwheel control Pages, it asks again after an update.
